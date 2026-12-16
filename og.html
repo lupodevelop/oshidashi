@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Social preview card. Open it with `npm run dev` at /og.html, capture the 1200x630 card, save as public/og.png. -->
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>
+    html, body { margin: 0; background: #eee9df; }
+    .og { position: relative; width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 560px 1fr; background: var(--paper); border-bottom: 10px solid var(--ink); box-sizing: border-box; }
+    .left { padding: 64px 0 0 64px; display: flex; flex-direction: column; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 900; font-size: 26px; text-transform: uppercase; letter-spacing: -0.02em; }
+    .brand .logo-mark { width: 52px; height: 52px; font-size: 28px; border-width: 3px; box-shadow: 4px 4px 0 var(--ink); }
+    .title { font-size: 92px; line-height: 0.95; font-weight: 900; letter-spacing: -0.05em; margin: 6px 0 0; }
+    .title span { display: block; font-size: 34px; letter-spacing: 0; color: var(--ink-2); margin-top: 12px; }
+    .sub { font-size: 28px; color: var(--ink-2); max-width: 470px; line-height: 1.3; margin: 0; }
+    .og .tags { margin-top: 6px; gap: 10px; flex-wrap: nowrap; }
+    .og .tag { font-size: 15px; padding: 5px 10px; border-width: 3px; }
+    .right { position: relative; }
+    .frame { position: absolute; inset: 44px 44px 54px 8px; border: 3px solid var(--ink); border-radius: 10px; background: radial-gradient(circle at 50% 40%, var(--paper-2), var(--paper-3)); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+    .frame canvas { width: 100%; height: 100%; display: block; }
+    .who { position: absolute; top: 14px; left: 16px; font-weight: 900; font-size: 22px; text-transform: uppercase; background: var(--paper); border: 3px solid var(--ink); border-radius: 4px; padding: 2px 10px; }
+    .who::before { content: "◆ "; color: var(--accent); }
+    .burst { position: absolute; right: 18px; top: 18px; width: 190px; height: 190px; display: grid; place-items: center; font-weight: 900; font-size: 46px; color: #fff; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; transform: rotate(-10deg); }
+    .burst::before { content: ""; position: absolute; inset: 0; background: var(--ink); clip-path: var(--star); }
+    .burst::after { content: ""; position: absolute; inset: 9px; background: #ffe14d; clip-path: var(--star); }
+    .burst b { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div class="left">
+      <div class="brand"><span class="logo-mark">押</span>oshidashi</div>
+      <h1 class="title">You vs Oshi<span>押し出し · box-pushing duel</span></h1>
+      <p class="sub">Same puzzle, side by side. First to push every crate home wins.</p>
+      <div class="tags"><span class="tag">433K params</span><span class="tag">No search</span><span class="tag">Runs in the browser</span></div>
+    </div>
+    <div class="right">
+      <div class="frame"><canvas></canvas><span class="who">Oshi</span></div>
+      <div class="burst"><b>ドン!</b></div>
+    </div>
+  </div>
+  <script type="module">
+    import { parseLevels } from "/src/game.js";
+    import { Board } from "/src/scene.js";
+    const pts = [];
+    for (let i = 0; i < 24; i++) { const r = i % 2 ? 31 : 50 - (i % 4) * 3, a = (i / 24) * Math.PI * 2; pts.push(`${50 + Math.cos(a) * r}% ${50 + Math.sin(a) * r}%`); }
+    document.documentElement.style.setProperty("--star", `polygon(${pts.join(",")})`);
+    const [level] = parseLevels(`
+##########
+##   #####
+##.$ #####
+## $   . #
+##  ## $ #
+#. @ #   #
+# *  #   #
+######## #
+##########
+##########
+`);
+    const board = new Board(document.querySelector("canvas"));
+    board.setLevel(level);
+  </script>
+</body>
+</html>

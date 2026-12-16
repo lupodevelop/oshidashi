@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oshidashi: push-out duel against Oshi, a 433K-parameter model</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="#"><span class="logo-mark">押</span>oshidashi</a>
+      <nav><a href="#how">How it works</a><a href="#numbers">Numbers</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Oshidashi <span class="jp">押し出し</span></h1>
+      <p class="lead">You and Oshi, a small model, play the same box-pushing puzzle side by side. First to solve it wins.</p>
+      <div class="tags">
+        <span class="tag">433K params</span><span class="tag">No search</span><span class="tag">Runs in the browser</span>
+      </div>
+    </section>
+
+    <section class="controls brutal">
+      <div class="group" role="group" aria-label="Difficulty">
+        <span class="label">Level</span>
+        <button class="chip" data-set="medium" aria-pressed="true">Medium</button>
+        <button class="chip" data-set="hard" aria-pressed="false">Hard</button>
+      </div>
+      <div class="group" role="group" aria-label="Model speed">
+        <span class="label">Model speed</span>
+        <button class="chip" data-speed="650" aria-pressed="false">Chill</button>
+        <button class="chip" data-speed="320" aria-pressed="true">Normal</button>
+        <button class="chip" data-speed="120" aria-pressed="false">Turbo</button>
+      </div>
+      <div class="group actions">
+        <button id="next" class="btn">New puzzle</button>
+        <button id="start" class="btn btn-brand" disabled>Loading model…</button>
+      </div>
+    </section>
+
+    <section class="arena">
+      <article class="card brutal" id="you">
+        <header class="card-head"><span class="who">You</span><span class="stat" data-moves>0 moves</span><span class="stat" data-time>0.0 s</span></header>
+        <div class="stage"><canvas aria-label="Your board"></canvas><div class="overlay" data-overlay></div></div>
+        <footer class="card-foot">Arrows or WASD · Z undo · R retry · swipe on touch</footer>
+      </article>
+      <article class="card brutal" id="model">
+        <header class="card-head"><span class="who">Oshi</span><span class="stat" data-moves>0 moves</span><span class="stat" data-time>0.0 s</span></header>
+        <div class="stage"><canvas aria-label="Model board"></canvas><div class="overlay" data-overlay></div></div>
+        <footer class="card-foot" data-think>Oshi's guess: – moves to go</footer>
+      </article>
+    </section>
+
+    <p class="status" id="status" role="status">Loading the model (1.9 MB)…</p>
+
+    <section id="how" class="prose">
+      <h2>How it works</h2>
+      <p>Oshi is a transformer with one token per square. It chooses each move from a single forward pass.
+        It was trained on Boxoban levels: first by imitating an optimal solver, then with reinforcement learning.</p>
+      <p>The middle blocks run four times with shared weights. Inference runs in WebAssembly.</p>
+    </section>
+
+    <section id="numbers" class="prose wide">
+      <h2>Numbers</h2>
+      <div class="spec">
+        <div class="brutal spec-card"><span class="label">Model</span><strong>Oshi</strong></div>
+        <div class="brutal spec-card"><span class="label">Parameters</span><strong>433K</strong></div>
+        <div class="brutal spec-card"><span class="label">Shape</span><strong>4 blocks · 96 wide · 6 heads</strong><small>middle blocks run 4× with shared weights</small></div>
+        <div class="brutal spec-card"><span class="label">Size</span><strong>1.9 MB</strong><small>ONNX, WebAssembly</small></div>
+      </div>
+      <p>Oshi on 1000 unseen Boxoban levels per set, 120-move limit.</p>
+      <div class="table-scroll">
+      <table class="brutal table">
+        <thead><tr><th>Levels solved</th><th>Medium</th><th>Hard</th></tr></thead>
+        <tbody>
+          <tr><td>Oshi</td><td>80.9%</td><td>59.4%</td></tr>
+          <tr class="hl"><td>Oshi, no-repeat<small>used in the duel</small></td><td>87.6%</td><td>67.4%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">No-repeat: moves back into an already visited position are skipped.</p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">Levels from Boxoban by DeepMind, Apache-2.0.</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

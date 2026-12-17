@@ -2,7 +2,7 @@
 // dead square, no move left, or the model's move budget spent) restarts from the beginning, for
 // either side, until one of you solves it: that one wins and the race ends.
 import { chooseMove, loadModel } from "./agent.js";
-import { deadCells, encode, failed, key, parseLevels, solved, step } from "./game.js";
+import { deadCells, encode, failed, parseLevels, solved, step } from "./game.js";
 import { Board } from "./scene.js";
 
 const MODEL_MAX_MOVES = 120; // per attempt, as in evaluation
@@ -122,7 +122,6 @@ const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function botLoop(r) {
   const p = r.bot;
   while (live(r)) {
-    const seen = new Set([key(p.level)]);
     const temperature = p.tries > 1 ? RETRY_TEMPERATURE : 0;
     let outcome = null;
     while (live(r) && !outcome) {
@@ -130,13 +129,12 @@ async function botLoop(r) {
       const { logits, movesLeft } = await policy(encode(p.level), p.level.h, p.level.w);
       if (!live(r)) return;
       think.textContent = `Oshi's guess: about ${Math.max(1, Math.round(movesLeft))} moves to go`;
-      const a = chooseMove(logits, p.level, seen, temperature);
+      const a = chooseMove(logits, p.level, temperature);
       if (a === null) { outcome = "fail"; break; }
       const next = step(p.level, a);
       bot.board.move(p.level, next, a);
       p.level = next;
       p.moves++;
-      seen.add(key(next));
       show(bot, p);
       if (solved(next)) outcome = "win";
       else if (failed(next, r.dead) || p.moves >= MODEL_MAX_MOVES) outcome = "fail";

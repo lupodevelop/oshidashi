@@ -4,9 +4,8 @@ A box-pushing duel in the browser: you and Oshi, a 433K-parameter transformer, p
 Boxoban level side by side, and the first to solve it wins. Oshi picks each move from one forward
 pass, with no search, and runs in WebAssembly through onnxruntime-web.
 
-On 1000 unseen levels per set (120-move limit) Oshi solves 80.9% of medium and 59.4% of hard
-levels, and 87.6% and 67.4% when moves back into an already visited position are skipped, as in
-the duel.
+On 1000 unseen levels per set (120-move limit) Oshi v0.2 solves 83.2% of medium and 61.6% of hard
+levels, with no hand-written move filters. Oshi v0.1 (80.9% and 59.4%) is still selectable.
 
 ## Run locally
 

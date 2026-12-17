@@ -27,7 +27,8 @@ const bot = side("model");
 const think = $("[data-think]", bot.card);
 
 const sets = {};
-let setName = "medium", speed = 320, policy = null;
+let setName = "medium", speed = 320, policy = null, version = "v0.2";
+const policies = {};
 let race = null;
 
 function say(overlay, text) {
@@ -217,6 +218,7 @@ function toggle(attr, onPick) {
 }
 toggle("set", (v) => { setName = v; pickLevel(); });
 toggle("speed", (v) => { speed = Number(v); });
+toggle("version", (v) => { version = v; useModel(); });
 $("#next").addEventListener("click", pickLevel);
 startBtn.addEventListener("click", start);
 
@@ -224,13 +226,27 @@ async function boot() {
   const [medium, hard] = await Promise.all(["medium", "hard"].map((n) => fetch(`${base}levels/${n}.txt`).then((r) => r.text())));
   sets.medium = parseLevels(medium);
   sets.hard = parseLevels(hard);
+  await useModel();
+}
+
+// Switching version starts a new puzzle, so one race never mixes two models.
+async function useModel() {
+  const v = version;
+  policy = null;
+  startBtn.disabled = true;
+  startBtn.textContent = "Loading model…";
   pickLevel();
+  document.querySelector("[data-who]").textContent = `Oshi ${v}`;
   try {
-    policy = await loadModel(`${base}model.onnx`);
+    policies[v] ??= loadModel(`${base}models/oshi-${v}.onnx`);
+    const loaded = await policies[v];
+    if (v !== version) return;
+    policy = loaded;
     startBtn.disabled = false;
     startBtn.textContent = "Start";
-    status.textContent = `Puzzle ready (${setName}). Press Start, or Enter.`;
+    status.textContent = `Puzzle ready (${setName}, Oshi ${v}). Press Start, or Enter.`;
   } catch (err) {
+    delete policies[v];
     status.textContent = `Could not load the model: ${err.message}`;
   }
 }

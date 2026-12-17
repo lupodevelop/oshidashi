@@ -27,7 +27,7 @@ const bot = side("model");
 const think = $("[data-think]", bot.card);
 
 const sets = {};
-let setName = "medium", speed = 320, policy = null, version = "v0.2";
+let setName = "medium", speed = 320, policy = null, version = "v0.3";
 const policies = {};
 let race = null;
 

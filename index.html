@@ -78,7 +78,8 @@
       <div class="group" role="group" aria-label="Model version">
         <span class="label">Oshi</span>
         <button class="chip" data-version="v0.1" aria-pressed="false">v0.1</button>
-        <button class="chip" data-version="v0.2" aria-pressed="true">v0.2</button>
+        <button class="chip" data-version="v0.2" aria-pressed="false">v0.2</button>
+        <button class="chip" data-version="v0.3" aria-pressed="true">v0.3</button>
       </div>
       <div class="group actions">
         <button id="next" class="btn">New puzzle</button>
@@ -93,7 +94,7 @@
         <footer class="card-foot">Arrows or WASD · Z undo · R retry · swipe on touch</footer>
       </article>
       <article class="card brutal" id="model">
-        <header class="card-head"><span class="who" data-who>Oshi v0.2</span><span class="stat" data-moves>0 moves</span><span class="stat" data-time>0.0 s</span></header>
+        <header class="card-head"><span class="who" data-who>Oshi v0.3</span><span class="stat" data-moves>0 moves</span><span class="stat" data-time>0.0 s</span></header>
         <div class="stage"><canvas aria-label="Model board"></canvas><div class="overlay" data-overlay></div></div>
         <footer class="card-foot" data-think>Oshi's guess: – moves to go</footer>
       </article>
@@ -111,7 +112,7 @@
     <section id="numbers" class="prose wide">
       <h2>Numbers</h2>
       <div class="spec">
-        <div class="brutal spec-card"><span class="label">Model</span><strong>Oshi v0.2</strong><small>v0.1 still selectable</small></div>
+        <div class="brutal spec-card"><span class="label">Model</span><strong>Oshi v0.3</strong><small>v0.1 and v0.2 still selectable</small></div>
         <div class="brutal spec-card"><span class="label">Parameters</span><strong>433K</strong></div>
         <div class="brutal spec-card"><span class="label">Shape</span><strong>4 blocks · 96 wide · 6 heads</strong><small>middle blocks run 4× with shared weights</small></div>
         <div class="brutal spec-card"><span class="label">Size</span><strong>1.9 MB</strong><small>ONNX, WebAssembly</small></div>
@@ -121,12 +122,13 @@
       <table class="brutal table">
         <thead><tr><th>Levels solved</th><th>Medium</th><th>Hard</th></tr></thead>
         <tbody>
-          <tr class="hl"><td>Oshi v0.2</td><td>83.2%</td><td>61.6%</td></tr>
+          <tr class="hl"><td>Oshi v0.3</td><td>84.0%</td><td>62.6%</td></tr>
+          <tr><td>Oshi v0.2</td><td>83.2%</td><td>61.7%</td></tr>
           <tr><td>Oshi v0.1</td><td>80.9%</td><td>59.4%</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="note">The model picks every move on its own: no search and no hand-written move filters. v0.2 is v0.1 after 8 more hours of reinforcement learning, with the last four checkpoints averaged.</p>
+      <p class="note">The model picks every move on its own: no search and no hand-written move filters. v0.2 is v0.1 after 8 more hours of reinforcement learning, with the last four checkpoints averaged. v0.3 adds about 5 more hours in which moves back to an already visited position cost a little reward, so it walks in circles less often.</p>
     </section>
   </main>
 
